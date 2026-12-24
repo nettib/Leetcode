@@ -1,33 +1,34 @@
 class Solution:
-    def findOrder(self, n: int, p: List[List[int]]) -> List[int]:
+    def findOrder(self, numCourses: int, prerequisites: list[list[int]]) -> list[int]:
         graph = defaultdict(list)
-        degree = [0] * n
 
-        for c1, c2 in p:
+        degree = [0] * numCourses
+
+        for c1, c2 in prerequisites:
             graph[c2].append(c1)
             degree[c1] += 1
         
-        q = deque([])
-        ans = []
 
-        for course in range(n):
-            if degree[course] == 0:
-                q.append(course)
+        ans = []
+        q = deque([])
+
+        for i in range(len(degree)):
+            if degree[i] == 0:
+                q.append(i)
         
         while q:
-            course = q.popleft()
-            ans.append(course)
+            c1 = q.pop()
+            ans.append(c1)
 
-            for nei in graph[course]:
-                degree[nei] -= 1
-                if degree[nei] == 0:
-                    q.append(nei)
+            for c2 in graph[c1]:
+                degree[c2] -= 1
 
-        if len(ans) != n:
-            return []
-        return ans
+                if degree[c2] == 0:
+                    q.append(c2)
+        
+        return ans if len(ans) == numCourses else []
 
-
+            
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
