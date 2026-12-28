@@ -6,6 +6,7 @@ class Solution:
             if target - nums[i] in track:
                 return [track[target - nums[i]], i]
             track[nums[i]] = i
+        
 
 
 # Synced seamlessly with LeetHub Pro
