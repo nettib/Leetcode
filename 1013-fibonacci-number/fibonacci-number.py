@@ -7,10 +7,8 @@ class Solution:
             if n == 1:
                 return 1
             
-            if n in track:
-                return track[n]
-            
-            track[n] = f(n - 1) + f(n - 2)
+            if n not in track:
+                track[n] = f(n - 1) + f(n - 2)
             
             return track[n]
         
