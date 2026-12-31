@@ -1,20 +1,17 @@
 class Solution:
     def climbStairs(self, n: int) -> int:
-        memo = {}
+        track = {}
 
-        def ways(i):
-            if i == n:
+        def climb(c):
+            if c == n:
                 return 1
-            if i >= n + 1:
+            if c >= n + 1:
                 return 0
+            
+            if c not in track:
+                track[c] = climb(c + 1) + climb(c + 2)
+            
+            return track[c]
+        
+        return climb(0)
 
-            if i not in memo:
-                memo[i] = ways(i + 1) + ways(i + 2)
-
-            return memo[i]
-    
-        return ways(0)
-
-# Synced seamlessly with LeetHub Pro
-# Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
-# Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
